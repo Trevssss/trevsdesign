@@ -79,7 +79,7 @@ header {
   color: var(--blue);
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  border: 1px solid #fed7aa;
+  border: 1px solid var(--surface-border);
   letter-spacing: .08em;
   font-weight: 700;
 }
@@ -139,8 +139,8 @@ p { max-width: 620px; color: var(--text-muted); line-height: 1.75; font-size: 15
   border: 1px solid var(--surface-border);
   box-shadow: var(--shadow-md);
 }
-.services-image { background-image: linear-gradient(110deg, rgba(196, 90, 50,.2), rgba(124, 45, 18,.3)), url("https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1400&q=85"); }
-.contact-image { background-image: linear-gradient(110deg, rgba(196, 90, 50,.2), rgba(244,63,94,.25)), url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"); }
+.services-image { background-image: linear-gradient(110deg, rgba(190, 177, 154,.16), rgba(190, 177, 154,.22)), url("https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1400&q=85"); }
+.contact-image { background-image: linear-gradient(110deg, rgba(190, 177, 154,.16), rgba(190, 177, 154,.22)), url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85"); }
 
 .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .content-card {
@@ -171,8 +171,9 @@ p { max-width: 620px; color: var(--text-muted); line-height: 1.75; font-size: 15
   font: 16px var(--mono);
   box-shadow: 0 6px 16px var(--blue-glow);
 }
-.content-card:nth-child(2) .card-icon { background: var(--grad-warm); box-shadow: 0 6px 16px var(--coral-glow); }
-.content-card:nth-child(3) .card-icon { background: var(--grad-aurora); }
+.content-card .card-icon { color: white; background: var(--grad-primary); box-shadow: 0 6px 16px var(--blue-glow); }
+.content-card:nth-child(2) .card-icon,
+.content-card:nth-child(3) .card-icon { color: white; background: var(--grad-aurora); box-shadow: 0 6px 16px var(--purple-glow); }
 .number { color: var(--blue); font: 11px var(--mono); letter-spacing: .12em; display: block; margin-bottom: 8px; font-weight: 700; }
 .content-card h3 { margin: 20px 0 12px; font-size: 24px; letter-spacing: -.04em; }
 .content-card p { font-size: 14px; }
@@ -211,7 +212,7 @@ p { max-width: 620px; color: var(--text-muted); line-height: 1.75; font-size: 15
 footer {
   padding: 30px 0;
   color: var(--text-muted);
-  background: white;
+  background: var(--surface);
   font: 12px var(--mono);
   border-top: 1px solid var(--surface-border);
 }
