@@ -226,6 +226,8 @@ section[id], article[id] { scroll-margin-top: calc(var(--header-height) + 1rem);
 .home-page .home-work-grid .project-card:nth-child(1), .home-page .home-work-grid .project-card:nth-child(4) { grid-column: span 7; }
 .home-page .home-work-grid .project-card:nth-child(2), .home-page .home-work-grid .project-card:nth-child(3) { grid-column: span 5; }
 .home-page .home-work-grid .project-card:nth-child(3) .media { aspect-ratio: 4 / 5; }
+.home-page .home-work-grid .project-card:nth-child(5) { grid-column: 1 / -1; }
+.home-page .home-work-grid .project-card:nth-child(5) .media { aspect-ratio: 16 / 9; }
 .home-page .project-proof { padding-top: var(--space-3); border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: var(--type-sm); }
 .home-page .card { border-radius: 22px; background: #f8f5ef; border-color: rgba(12,13,12,.16); box-shadow: none; }
 .home-page .card:hover { border-color: #0c0d0c; box-shadow: 10px 10px 0 #0c0d0c; transform: translate(-5px,-5px); }
@@ -625,7 +627,8 @@ input[type="range"] { accent-color: var(--color-accent); width: 100%; }
   .home-page .home-work-grid .project-card:nth-child(1),
   .home-page .home-work-grid .project-card:nth-child(2),
   .home-page .home-work-grid .project-card:nth-child(3),
-  .home-page .home-work-grid .project-card:nth-child(4) { grid-column: span 6; }
+  .home-page .home-work-grid .project-card:nth-child(4),
+  .home-page .home-work-grid .project-card:nth-child(5) { grid-column: span 6; }
   .home-page .estimate-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 599px) {
@@ -668,7 +671,8 @@ input[type="range"] { accent-color: var(--color-accent); width: 100%; }
   .home-page .home-work-grid .project-card:nth-child(1),
   .home-page .home-work-grid .project-card:nth-child(2),
   .home-page .home-work-grid .project-card:nth-child(3),
-  .home-page .home-work-grid .project-card:nth-child(4) { grid-column: 1 / -1; }
+  .home-page .home-work-grid .project-card:nth-child(4),
+  .home-page .home-work-grid .project-card:nth-child(5) { grid-column: 1 / -1; }
   .home-page .estimator-grid { grid-template-columns: 1fr; }
   .home-page .estimator-prompt, .home-page .estimator-run { grid-column: 1; }
   .home-page .estimate-options { grid-template-columns: 1fr; }
