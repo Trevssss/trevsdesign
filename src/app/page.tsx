@@ -1,50 +1,23 @@
-import { Suspense } from 'react';
+﻿import { Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PROJECTS } from '@/content/projects';
 import { PROCESS_STEPS, FEEDBACK_RULES } from '@/content/process';
-import { SERVICE_DETAILS, BUNDLES } from '@/content/services';
+import { BUNDLES } from '@/content/services';
 import { SITE, WHATSAPP_MESSAGE } from '@/content/site';
 import { BUTTON } from '@/components/ui';
 import { CropMarks, RegistrationTarget } from '@/components/shell/ShellEnhancements';
 import { PressProofMotion } from '@/components/home/PressProofMotion';
 import { SharedEstimator } from '@/components/estimator/SharedEstimator';
+import { IdeaMachine } from '@/components/home/IdeaMachine';
 
 export default function HomePage() {
   return (
     <div>
       <PressProofMotion />
 
-      {/* 1. The sheet */}
-      <section className="gallery-room" id="sheet" aria-label="Introduction">
-        <div className="container">
-          <div className="press-sheet">
-            <div className="sheet-inner crop-frame is-marked">
-              <CropMarks />
-              <p className="eyebrow">Proof 01 / {SITE.name}</p>
-              <h1 className="display sheet-headline">
-                <span className="pass-red">Posters that</span>
-                <span className="pass-blue">stop people.</span>
-                <span className="pass-red">Websites that</span>
-                <span className="pass-blue">get them to act.</span>
-              </h1>
-              <p className="lede">{SITE.intro}</p>
-              <div className="cta-row">
-                <BUTTON variant="primary" asAnchor href="/contact">Get a free quote</BUTTON>
-                <BUTTON variant="ghost" asAnchor href="/work">See the work</BUTTON>
-              </div>
-              <div className="colour-bar colour-bar--wide" aria-hidden="true"><span /><span /><span /><span /></div>
-              <span className="sheet-meta">TD / LAGOS + WORLDWIDE</span>
-            </div>
-          </div>
-          <div className="proof-strip">
-            <p>We start with the decision.</p>
-            <p>Clear timelines, milestones you can track.</p>
-            <p>Local insight, global delivery standards.</p>
-            <p>Bespoke by design.</p>
-          </div>
-        </div>
-      </section>
+      {/* 1. The Idea Machine (hero + interactive machine + service teaser + CTA) */}
+      <IdeaMachine />
 
       {/* 2. The pull */}
       <section className="gallery-room pull-scene" id="pull" aria-label="Selected work">
@@ -54,13 +27,13 @@ export default function HomePage() {
               <p className="eyebrow">The pull / Five proofs</p>
               <h2 className="display" style={{ fontSize: 'var(--type-2xl)' }}>Each piece started with something people needed to notice.</h2>
             </div>
-            <Link href="/work" className="text-link">See all work →</Link>
+            <Link href="/work" className="text-link">See all work &rarr;</Link>
           </div>
           <div className="pull-track" aria-label="Five portfolio proofs">
             {PROJECTS.map((p) => (
               <figure key={p.slug} className="proof-card">
                 <CropMarks />
-                <Link href={`/work/${p.slug}`} aria-label={`${p.title} — open case page`}>
+                <Link href={`/work/${p.slug}`} aria-label={`${p.title} - open case page`}>
                   <Image src={p.image} alt={p.alt} width={p.width} height={p.height} sizes="(max-width: 899px) 80vw, 340px" />
                 </Link>
                 <figcaption>
@@ -99,7 +72,7 @@ export default function HomePage() {
                 <div className="web-layout-cta">Get a free quote</div>
               </div>
               <p className="lede" style={{ marginTop: 'var(--space-4)' }}>Grid, colour, type and image are drawn as proof guides over the real poster. They become the structure of a working website. No invented source layers.</p>
-              <Link href="/services" className="text-link">See how the two disciplines work together →</Link>
+              <Link href="/services" className="text-link">See how the two disciplines work together &rarr;</Link>
             </div>
           </div>
         </div>
@@ -186,8 +159,8 @@ export default function HomePage() {
               <p>I build fast, responsive, accessible front ends with clear conversion paths; performance-conscious, SEO and conversion-ready.</p>
             </div>
           </div>
-          <p className="lede" style={{ marginTop: 'var(--space-4)' }}>“I design the message and build the experience that carries it.”</p>
-          <Link href="/about" className="text-link">Read about the studio →</Link>
+          <p className="lede" style={{ marginTop: 'var(--space-4)' }}>&ldquo;I design the message and build the experience that carries it.&rdquo;</p>
+          <Link href="/about" className="text-link">Read about the studio &rarr;</Link>
         </div>
       </section>
 
@@ -198,7 +171,7 @@ export default function HomePage() {
           <h2 className="display" style={{ fontSize: 'var(--type-2xl)' }}>You always know what happens next.</h2>
           <div className="process-ruler">
             {PROCESS_STEPS.map((step) => (
-              <div key={step.index} className="process-stamp" data-stamp={`${step.index} · ${step.marker}`}>
+              <div key={step.index} className="process-stamp" data-stamp={`${step.index} \u00B7 ${step.marker}`}>
                 <h3 style={{ fontSize: 'var(--type-xl)', marginTop: 'var(--space-2)' }}>{step.name}</h3>
                 <p className="small muted">{step.short}</p>
               </div>
@@ -207,7 +180,7 @@ export default function HomePage() {
           <p className="small muted" style={{ marginTop: 'var(--space-5)' }}>
             {FEEDBACK_RULES.title}. {FEEDBACK_RULES.text} Client feedback: within 3 working days. Revision response: within 5 working days.
           </p>
-          <Link href="/process" className="text-link">See the full process →</Link>
+          <Link href="/process" className="text-link">See the full process &rarr;</Link>
         </div>
       </section>
 
@@ -217,7 +190,7 @@ export default function HomePage() {
           <p className="eyebrow">Job ticket / Estimate</p>
           <h2 className="display" style={{ fontSize: 'var(--type-2xl)' }}>Price your project before we talk.</h2>
           <p className="lede">Answer one question at a time. The job ticket fills in beside you and carries into your enquiry.</p>
-          <Suspense fallback={<p className="small muted">Loading estimator…</p>}>
+          <Suspense fallback={<p className="small muted">Loading estimator.</p>}>
             <SharedEstimator />
           </Suspense>
         </div>
