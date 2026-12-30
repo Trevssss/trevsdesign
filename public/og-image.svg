@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Trevs Design — Posters that stop people. Websites that get them to act.">
+  <rect width="1200" height="630" fill="#F5F1E8"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#17140F" stroke-width="2"/>
+  <rect x="48" y="48" width="276" height="8" fill="#D9321F"/>
+  <rect x="324" y="48" width="276" height="8" fill="#1F4FD1"/>
+  <rect x="600" y="48" width="276" height="8" fill="#17140F"/>
+  <text x="82" y="112" font-family="Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="4" fill="#1F4FD1">TD / TREVS DESIGN</text>
+  <text x="82" y="230" font-family="Impact, 'Arial Narrow', sans-serif" font-size="76" fill="#D9321F">POSTERS THAT STOP PEOPLE.</text>
+  <text x="82" y="320" font-family="Impact, 'Arial Narrow', sans-serif" font-size="76" fill="#17140F">WEBSITES THAT GET THEM TO ACT.</text>
+  <text x="82" y="440" font-family="Arial, sans-serif" font-size="22" fill="#554E43">We design brands, campaigns and websites for businesses in Nigeria and abroad.</text>
+  <text x="82" y="486" font-family="Arial, sans-serif" font-size="20" fill="#554E43">Trevor leads every project.  |  trevsdesign.vercel.app</text>
+  <path d="M40 40h24M40 40v24M1160 40h-24M1160 40v24M40 590h24M40 590v-24M1160 590h-24M1160 590v-24" stroke="#D9321F" stroke-width="2"/>
+</svg>

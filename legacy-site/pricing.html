@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Build a clear Graphic Design or Web Development package and see its price instantly.">
+  <title>Pricing | Trevs Design Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">TD</span><span>TREVS DESIGN<small>Team / Nigeria + Worldwide</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu" data-menu-toggle><span></span></button><nav class="nav" aria-label="Main navigation" data-nav><ul class="nav-list"><li><a class="nav-link" href="about.html">About</a></li><li><a class="nav-link" href="services.html">Services</a></li><li><a class="nav-link" href="work.html">Work</a></li><li><a class="nav-link" href="pricing.html" aria-current="page">Pricing</a></li><li><a class="nav-link" href="faq.html">FAQ</a></li><li><a class="button button--primary" href="contact.html">Get a free quote</a></li><li><button class="theme-toggle" type="button" aria-label="Switch to dark mode" data-theme-toggle>◐</button></li></ul></nav></div></header>
+  <main id="main">
+    <section class="section">
+      <div class="container section-heading reveal"><p class="eyebrow">Pricing / Build your scope</p><div><h1 class="display">Choose your service. Build your price.</h1><p>Start with a category, choose the package that fits, then adjust pages, complexity and timeline. Every change updates the price and scope immediately.</p></div></div>
+      <div class="container pricing-builder" data-pricing-builder>
+        <div class="pricing-tabs" role="tablist" aria-label="Choose a pricing category">
+          <button class="pricing-tab" type="button" role="tab" id="graphics-tab" aria-selected="false" aria-controls="graphics-builder" data-pricing-category="graphics">Graphic Design <span aria-hidden="true">→</span></button>
+          <button class="pricing-tab" type="button" role="tab" id="web-tab" aria-selected="false" aria-controls="web-builder" data-pricing-category="web">Web Development <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="builder-empty" data-builder-empty>
+          <p class="eyebrow">Start here</p>
+          <h2>Which kind of project are you planning?</h2>
+          <p>Select Graphic Design or Web Development above. No prices are shown until you choose a category.</p>
+        </div>
+
+        <div class="builder-panel" id="graphics-builder" data-builder-panel="graphics" hidden>
+          <div class="builder-grid">
+            <div class="field"><label for="graphics-package">Choose a graphic package</label><select id="graphics-package" data-package-select><option value="starter-logo">Starter Logo — 2 directions</option><option value="brand-identity">Brand Identity — 3 directions</option><option value="full-brand">Full Brand System</option><option value="single-flier">Single Flier</option><option value="campaign-pack">Campaign Pack — 5–10 assets</option><option value="social-retainer">Social Design Retainer</option></select></div>
+            <div class="field"><label for="graphics-complexity">Project complexity</label><select id="graphics-complexity" data-complexity-select><option value="simple">Simple / focused</option><option value="standard" selected>Standard / multi-format</option><option value="advanced">Advanced / campaign system</option><option value="bespoke">Bespoke / full rollout</option></select></div>
+            <div class="field"><label for="graphics-timeline">Timeline</label><select id="graphics-timeline" data-timeline-select><option value="normal" selected>Normal delivery</option><option value="rush">Rush delivery</option></select></div>
+          </div>
+          <p class="builder-note">Graphic packages are priced by scope and complexity. Page count does not apply to graphic-only work.</p>
+        </div>
+
+        <div class="builder-panel" id="web-builder" data-builder-panel="web" hidden>
+          <div class="builder-grid">
+            <div class="field"><label for="web-package">Choose a web package</label><select id="web-package" data-package-select><option value="landing-page">Landing Page</option><option value="business-site">Business Website</option><option value="ecommerce">E-commerce / Custom Web App</option><option value="website-bundle">Website + Brand Bundle</option></select></div>
+            <div class="field"><label for="web-pages">Number of pages</label><select id="web-pages" data-pages-select><option value="1">1 page</option><option value="3">2–3 pages</option><option value="6" selected>4–6 pages</option><option value="10">7–10 pages</option><option value="12">11+ pages</option></select></div>
+            <div class="field"><label for="web-complexity">Project complexity</label><select id="web-complexity" data-complexity-select><option value="simple">Simple / content-led</option><option value="standard" selected>Standard / conversion-led</option><option value="advanced">Advanced / integrations</option><option value="ecommerce">E-commerce / custom system</option></select></div>
+            <div class="field"><label for="web-timeline">Timeline</label><select id="web-timeline" data-timeline-select><option value="normal" selected>Normal delivery</option><option value="rush">Rush delivery</option></select></div>
+          </div>
+          <p class="builder-note">Web projects start at ₦85,000. Page count, functionality and timeline are added to the selected package.</p>
+        </div>
+
+        <section class="builder-result" data-builder-result hidden aria-live="polite">
+          <div class="builder-result__price">
+            <p class="eyebrow">Your configured price</p>
+            <strong data-configured-price>₦0</strong>
+            <p data-configured-summary></p>
+          </div>
+          <div class="builder-result__scope">
+            <h2 data-configured-name>Choose a package</h2>
+            <ul class="check-list" data-configured-inclusions></ul>
+            <p class="not-included" data-configured-exclusions></p>
+          </div>
+          <div class="builder-result__actions">
+            <a class="button button--primary" data-configured-contact href="contact.html">Continue with this configuration →</a>
+            <button class="button button--ghost" type="button" data-reset-builder>Start again</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section"><div class="container section-heading reveal"><p class="eyebrow">How we price</p><div><h2>Scope is agreed before the clock starts.</h2><p>We price the outcome, not the number of minutes. Every proposal names the deliverables, revision rounds, timeline and exclusions.</p></div></div><div class="container grid grid--3"><article class="card"><h3>50% to begin</h3><p>Work starts after the first half is paid. The balance is due before final files or launch.</p></article><article class="card"><h3>Focused revisions</h3><p>Revision rounds refine the approved direction. New concepts or added deliverables are quoted separately.</p></article><article class="card"><h3>Small bundle savings</h3><p>Web + brand bundles receive a modest discount when the scope is agreed together.</p></article></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark">TD</span><span>TREVS DESIGN<small>Web / Brand / Campaign</small></span></a></div><div><h3>Explore</h3><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="process.html">Process</a></li></ul></div><div><h3>Services</h3><ul><li><a href="web-design.html">Web design</a></li><li><a href="branding.html">Brand identity</a></li><li><a href="graphics.html">Campaign graphics</a></li></ul></div><div><h3>Contact</h3><ul><li><a href="contact.html">Get a quote</a></li><li><a href="mailto:orjiuchechitrevor@gmail.com">Email</a></li><li><a href="faq.html">FAQ</a></li></ul></div></div><div class="container footer-bottom"><span>© <span data-year></span> Trevs Design Team</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/2348144438584" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WA</a>
+  <script src="site.js" defer></script>
+</body>
+</html>
