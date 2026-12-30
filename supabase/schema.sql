@@ -143,3 +143,31 @@ create policy "client own comments" on public.comments for all to authenticated 
 -- Public read for published portfolio + package prices
 create policy "public published portfolio" on public.portfolio_items for select to anon, authenticated using (published = true);
 create policy "public packages" on public.packages for select to anon, authenticated using (true);
+
+-- ---------------------------------------------------------------------------
+-- Privileges required by the Supabase API roles (applied after table creation)
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant select on public.portfolio_items, public.packages to anon;
+grant execute on all functions in schema public to anon, authenticated, service_role;
+
+-- Seed the studio owner as admin (also listed in ADMIN_EMAILS).
+insert into public.admins (email) values ('orjiuchechitrevor@gmail.com') on conflict (email) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Storage buckets + policies
+-- Buckets created in the dashboard: `proofs` (private), `portfolio` (public).
+-- ---------------------------------------------------------------------------
+drop policy if exists "admin manage proofs" on storage.objects;
+create policy "admin manage proofs" on storage.objects for all to authenticated
+  using (bucket_id = 'proofs' and public.is_admin())
+  with check (bucket_id = 'proofs' and public.is_admin());
+drop policy if exists "admin manage portfolio" on storage.objects;
+create policy "admin manage portfolio" on storage.objects for all to authenticated
+  using (bucket_id = 'portfolio' and public.is_admin())
+  with check (bucket_id = 'portfolio' and public.is_admin());
+drop policy if exists "public read portfolio" on storage.objects;
+create policy "public read portfolio" on storage.objects for select to anon, authenticated
+  using (bucket_id = 'portfolio');
