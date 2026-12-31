@@ -16,7 +16,7 @@ The site is a painted wall with real work pasted on it. Services are told as wha
 ## Colour
 | Token | Value | Role |
 |---|---|---|
-| `--wall` | `#FFC21A` | Painted wall, page heads, highlight. Always with ink text |
+| `--wall` | `#86BEFF` | Painted wall, page heads, highlight. Always with ink text |
 | `--ink-fixed` | `#11100E` | Type, header labels, primary buttons |
 | `--sheet` | `#F2F0EB` | Paper |
 | `--press-red` | `#B4230E` (dark pages `#FF8A6B`) | Errors and the wall stencil only |
@@ -29,13 +29,15 @@ The site is a painted wall with real work pasted on it. Services are told as wha
 - The display face has no naira sign, so prices are always set in Bricolage (`.price`).
 - The whole scale hangs off `html { font-size: 93.75% }`, which keeps the site opening slightly zoomed out. Do not use CSS `zoom`: it breaks pinned scenes.
 
+Trevor does not like yellow. Do not bring it back.
+
 ## Shape
 Square corners. Shadows only under paper. Paper may sit up to 7 degrees off square, text blocks never more than 2.
 
 ## Homepage storyboard
 | Scene | What is seen | What moves |
 |---|---|---|
-| Make them stop | Yellow wall, four real pieces | Posters unroll; corners lift under the pointer |
+| Make them stop | Sky blue wall, four real pieces | Posters unroll; corners lift under the pointer |
 | Walk in | Born to Stand Out fills the screen | Camera pushes in, then travels down the poster |
 | Make them remember | A brand kit under the poster | The poster peels off; the kit lands. The visitor types a name and picks a colour |
 | Make them act | A phone with their website | Their brand colour floods the screen. The order button works |

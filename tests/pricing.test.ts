@@ -1,72 +1,69 @@
-/**
- * tests/pricing.test.ts
- * Pure unit tests for the pricing builder and estimator. Mirrors old site.js
- * behaviour using src/content/packages.ts as the source of truth.
- * Run: npm test  (tsx --test tests/*.test.ts)
- */
-
+/** Pricing rules. Run: npm test */
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
-import { computePricingBuilder, analysePrompt, calculateBase, renderOptions, packageForKey, builderPackageKeys } from '../src/lib/pricing';
+import { addOnsFor, calculateEstimate, normaliseScope, renderOptions, suggestAddOns, type Scope } from '../src/lib/pricing';
+import { ADD_ONS, ESTIMATOR_KINDS, ESTIMATOR_SERVICES, FINISHES, PACKAGES, SIZE_RULES, getPackage } from '../src/content/packages';
 
-describe('pricing builder', () => {
-  it('computes a web package price', () => {
-    const r = computePricingBuilder({ category: 'web', packageKey: 'business-site', pages: '6', complexity: 'standard', timeline: 'normal' });
-    assert.strictEqual(r.package?.name, 'Business website');
-    assert.strictEqual(r.price, 200000 + 55000 + 35000);
-    assert.ok(r.summary.includes('6 pages'));
-    assert.ok(r.summary.includes('Standard complexity'));
+const site = (patch: Partial<Scope> = {}): Scope => ({ service: 'website', kind: 'business-website', size: 6, finish: 'standard', addOns: [], timeline: 'normal', ...patch });
+
+describe('estimate', () => {
+  it('starts every package at its listed price', () => {
+    for (const { value } of ESTIMATOR_SERVICES) for (const kind of ESTIMATOR_KINDS[value]) {
+      assert.strictEqual(calculateEstimate(normaliseScope({ service: value, kind })).total, getPackage(kind).priceMin, kind);
+    }
   });
-
-  it('applies rush fee', () => {
-    const normal = computePricingBuilder({ category: 'web', packageKey: 'landing-page', pages: '1', complexity: 'simple', timeline: 'normal' });
-    const rush = computePricingBuilder({ category: 'web', packageKey: 'landing-page', pages: '1', complexity: 'simple', timeline: 'rush' });
-    assert.strictEqual(rush.price, normal.price + 30000);
+  it('charges for pages beyond the package', () => {
+    assert.strictEqual(calculateEstimate(site({ size: 10 })).total, 450000 + 4 * 40000);
   });
-
-  it('enforces website minimum of 85000', () => {
-    const r = computePricingBuilder({ category: 'web', packageKey: 'landing-page', pages: '1', complexity: 'simple', timeline: 'normal' });
-    assert.ok(r.price >= 85000);
+  it('adds finish, extras, then rush on everything', () => {
+    const e = calculateEstimate(site({ size: 10, finish: 'custom', addOns: ['booking', 'seo'], timeline: 'rush' }));
+    const beforeRush = 610000 + 153000 + 120000 + 80000; // 25% of 610,000 is 152,500, rounded up
+    assert.strictEqual(e.total, beforeRush + 241000);
   });
-
-  it('computes a graphics package price', () => {
-    const r = computePricingBuilder({ category: 'graphics', packageKey: 'brand-identity', complexity: 'standard', timeline: 'normal' });
-    assert.strictEqual(r.package?.name, 'Brand identity');
-    assert.strictEqual(r.price, 90000 + 20000);
+  it('raises the price for every size, finish and extra', () => {
+    for (const { value: service } of ESTIMATOR_SERVICES) for (const kind of ESTIMATOR_KINDS[service]) {
+      const base = normaliseScope({ service, kind });
+      let last = calculateEstimate(base).total;
+      for (const o of SIZE_RULES[kind]?.options.slice(1) ?? []) {
+        const t = calculateEstimate({ ...base, size: o.value }).total;
+        assert.ok(t > last, `${kind} ${o.label}`); last = t;
+      }
+      for (const f of FINISHES.slice(1)) assert.ok(calculateEstimate({ ...base, finish: f.value }).total > getPackage(kind).priceMin);
+      for (const a of addOnsFor(service, kind)) assert.strictEqual(calculateEstimate({ ...base, addOns: [a.key] }).total, getPackage(kind).priceMin + a.price);
+    }
   });
-
-  it('maps package keys', () => {
-    assert.ok(builderPackageKeys('web').includes('landing-page'));
-    assert.ok(builderPackageKeys('graphics').includes('brand-identity'));
-    assert.strictEqual(packageForKey('landing-page')?.slug, 'landing-page');
+  it('lines always add up to the total', () => {
+    const e = calculateEstimate(site({ finish: 'signature', addOns: ADD_ONS.map((a) => a.key), timeline: 'rush' }));
+    assert.strictEqual(e.lines.reduce((s, l) => s + l.amount, 0), e.total);
+  });
+  it('drops extras that do not fit the chosen package', () => {
+    assert.deepStrictEqual(normaliseScope(site({ kind: 'ecommerce-custom', addOns: ['payments', 'products', 'nonsense'] })).addOns, ['products']);
+    assert.strictEqual(normaliseScope({ service: 'website', kind: 'nope', size: 99, finish: 'x' }).kind, 'landing-page');
+  });
+  it('bundles cost less than the two packages apart', () => {
+    const p = (s: string) => getPackage(s).priceMin;
+    assert.ok(p('launch-bundle') < p('brand-identity') + p('landing-page'));
+    assert.ok(p('website-brand-bundle') < p('brand-identity') + p('business-website'));
+    assert.ok(p('store-brand-bundle') < p('brand-identity') + p('ecommerce-custom'));
+  });
+  it('options never go below the ticket', () => {
+    assert.deepStrictEqual(renderOptions(200000).map((o) => o.price), [200000, 230000, 270000]);
   });
 });
 
-describe('estimator', () => {
-  it('detects commerce keyword and sets ecommerce complexity', () => {
-    const a = analysePrompt('I need an online shop with checkout', 'website');
-    assert.strictEqual(a.service, 'website');
-    assert.strictEqual(a.complexity, 'ecommerce');
-    assert.ok(a.findings.includes('commerce or payment flow'));
+describe('data', () => {
+  it('has unique slugs and keys, and rules that point at real packages', () => {
+    assert.strictEqual(new Set(PACKAGES.map((p) => p.slug)).size, PACKAGES.length);
+    assert.strictEqual(new Set(ADD_ONS.map((a) => a.key)).size, ADD_ONS.length);
+    for (const a of ADD_ONS) for (const s of [...(a.notFor ?? []), ...(a.onlyFor ?? [])]) getPackage(s);
+    for (const [slug, r] of Object.entries(SIZE_RULES)) { getPackage(slug); assert.strictEqual(r.options[0].value, r.included); }
   });
+});
 
-  it('detects page count in brief', () => {
-    const a = analysePrompt('I need a 3 page website', 'website');
-    assert.strictEqual(a.pages, 3);
-    assert.ok(a.findings.includes('3 pages mentioned'));
-  });
-
-  it('never prices below 85000 for websites', () => {
-    const base = calculateBase('website', 1, 'simple', 'normal');
-    assert.ok(base >= 85000);
-  });
-
-  it('renders four options with recommended flag', () => {
-    const base = 200000;
-    const opts = renderOptions(base, 'website');
-    assert.strictEqual(opts.length, 4);
-    const rec = opts.find((o) => o.recommended);
-    assert.ok(rec);
-    assert.strictEqual(rec.price, base);
+describe('brief', () => {
+  it('suggests extras it mentions and nothing for an empty brief', () => {
+    const keys = suggestAddOns('A site with booking and a newsletter', 'website', 'business-website').map((a) => a.key);
+    assert.deepStrictEqual(keys, ['booking', 'newsletter']);
+    assert.deepStrictEqual(suggestAddOns('', 'website', 'business-website'), []);
   });
 });

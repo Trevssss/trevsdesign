@@ -1,3 +1,5 @@
+import { startPrice } from './packages';
+
 export type ArticleBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -103,7 +105,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "2. How many pages are included?" },
       {
         type: "p",
-        text: "Count pages carefully, then check what the quote includes. A one-page landing site, a six-page business site and a custom web application sit at very different levels. Ask whether extra pages can be added later, which pages would need to be added, and what a pack of revisions does within each page. At Trevs Design, the Landing page package starts at ₦85,000 for one focused page; the Business website package starts at ₦200,000 for up to six pages.",
+        text: `Count pages carefully, then check what the quote includes. A one-page landing site, a six-page business site and a custom web application sit at very different levels. Ask whether extra pages can be added later, which pages would need to be added, and what a pack of revisions does within each page. At Trevs Design, the Landing page package starts at ${startPrice('landing-page')} for one focused page; the Business website package starts at ${startPrice('business-website')} for up to six pages.`,
       },
       { type: "h2", text: "3. Who is responsible for the content?" },
       {
@@ -118,7 +120,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "5. What does ongoing care cost, and what does it cover?" },
       {
         type: "p",
-        text: "A website needs updates, backups and monitoring after launch. Ask whether care is optional or required, what it covers and what is billed separately. At Trevs Design, Care is ₦25,000 per month for minor updates and backups, while Growth care is ₦50,000 per month and adds SEO fixes, reports and priority support. Domain and hosting are bought in your name and billed at cost. Also ask what the launch handover includes: a handover checklist, basic SEO structure and guidance for your team make the site easier to run.",
+        text: `A website needs updates, backups and monitoring after launch. Ask whether care is optional or required, what it covers and what is billed separately. At Trevs Design, Care is ${startPrice('care')} per month for minor updates and backups, while Growth care is ${startPrice('growth-care')} per month and adds SEO fixes, reports and priority support. Domain and hosting are bought in your name and billed at cost. Also ask what the launch handover includes: a handover checklist, basic SEO structure and guidance for your team make the site easier to run.`,
       },
       { type: "h2", text: "Put the answers in the proposal" },
       {

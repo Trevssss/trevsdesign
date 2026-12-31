@@ -1,5 +1,5 @@
 /* TREVS DESIGN: the wall.
-   Painted yellow, poster black, concrete white, paste red. Big Shoulders Display + Bricolage Grotesque.
+   Painted sky blue, poster black, concrete white, paste red. Big Shoulders Display + Bricolage Grotesque.
    Homepage scenes live in src/components/home/home.css. See DESIGN.md. */
 @font-face {
   font-family: 'Big Shoulders Display';
@@ -29,7 +29,7 @@
 :root {
   color-scheme: light;
   /* fixed colours: the same in both themes */
-  --wall: #FFC21A;
+  --wall: #86BEFF;
   --ink-fixed: #11100E;
   --sheet: #F2F0EB;
   /* themed colours */
@@ -49,7 +49,7 @@
   --color-surface-raised: #E4E1DA;
   --action: #11100E;
   --action-text: #FFFFFF;
-  --tint: rgb(255 194 26 / 0.24);
+  --tint: rgb(134 190 255 / 0.24);
 
   --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
   --font-text: 'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif;
@@ -89,7 +89,7 @@
   --soft-rule: rgb(242 240 235 / 0.15);
   --color-surface: #211F1B;
   --color-surface-raised: #26241F;
-  --action: #FFC21A;
+  --action: #86BEFF;
   --action-text: #11100E;
   --tint: rgb(255 194 26 / 0.12);
 }
@@ -244,6 +244,21 @@ input[type='checkbox'] { width: 1.3rem; height: 1.3rem; accent-color: var(--ink-
 .price-expand { padding: 0 0.9rem 2rem; max-width: 78ch; }
 
 /* --- Estimator and ticket --- */
+.estimator-tabs { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4); }
+.kinds { border: 0; padding: 0; margin: 0 0 var(--space-4); min-width: 0; }
+.kinds legend { margin-bottom: 6px; }
+.extras { list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+.extra { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; min-height: 56px; padding: 0.75rem 0.7rem; border-bottom: 1px solid var(--soft-rule); cursor: pointer; }
+.extra:hover, .extra:has(:checked) { background: var(--tint); }
+.extra input { width: 22px; height: 22px; margin: 0; }
+.extra-text { display: grid; gap: 2px; }
+.extra-price { font-weight: 700; white-space: nowrap; }
+.extra-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 4vw; }
+.extra-list h3 { font-size: var(--type-xl); margin-bottom: 0.8rem; }
+.extra-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--soft-rule); }
+.extra-list ul { list-style: none; padding: 0; margin: 0; }
+@media (min-width: 1081px) { .ticket-col { position: sticky; top: calc(var(--header-height) + 1rem); } }
+@media (max-width: 1080px) { .extra-list { grid-template-columns: 1fr; } }
 .estimator-step { margin-bottom: var(--space-4); }
 .estimator-step .field-label { display: block; margin-bottom: 6px; }
 .option-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-4); }

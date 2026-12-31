@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { startPrice } from '@/content/packages';
 import { PaperStage, type Sheet } from './paper';
 import { BrandMark, CarrierBag } from './BrandMark';
 import { INKS, displayName, siteAddress } from './brand';
@@ -243,7 +244,7 @@ export function WallFilm({ name, setName, ink, setInk, contactHref }: Props) {
                 <button key={k.name} type="button" aria-label={k.name} aria-pressed={ink === i} style={{ background: k.a, color: k.b }} onClick={() => setInk(i)} />
               ))}
             </div>
-            <Link className="film-link" href="/services/brand">Brand identity, from ₦35,000</Link>
+            <Link className="film-link" href="/services/brand">Logos and identity, from {startPrice('starter-logo')}</Link>
           </div>
           <div className="kit-board" aria-hidden="true">
             <div className="kit-piece kit-tile">
@@ -268,7 +269,7 @@ export function WallFilm({ name, setName, ink, setInk, contactHref }: Props) {
               They searched the name. The website answers the question they came with, then puts one clear button in front of them.
               This one works. Press it.
             </p>
-            <Link className="film-link" href="/services/web">Websites, from ₦85,000</Link>
+            <Link className="film-link" href="/services/web">Websites, from {startPrice('landing-page')}</Link>
           </div>
           <div className="phone-wrap">
             <div className="phone">
@@ -335,7 +336,7 @@ export function WallFilm({ name, setName, ink, setInk, contactHref }: Props) {
             You get one look. So we lead with one message, set it big, and cut whatever competes with it. This poster was designed to be
             read in a crowded feed.
           </p>
-          <Link className="film-link" href="/services/campaign">Fliers and campaigns, from ₦10,000</Link>
+          <Link className="film-link" href="/services/campaign">Fliers and campaigns, from {startPrice('single-flier')}</Link>
         </div>
       </div>
     </section>

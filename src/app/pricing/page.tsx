@@ -3,7 +3,7 @@
 import { PageHead } from '@/components/PageHead';
 import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { PACKAGES } from '@/content/packages';
+import { ADD_ONS, PACKAGES, RUSH_RATE, startPrice } from '@/content/packages';
 import { packagePriceText, naira } from '@/lib/money';
 import { SharedEstimator } from '@/components/estimator/SharedEstimator';
 
@@ -14,10 +14,16 @@ const GROUPS: { key: string; label: string; note: string }[] = [
   { key: 'care', label: 'Website care', note: 'Ongoing support so the site stays healthy after launch.' },
 ];
 
+const EXTRA_GROUPS = [
+  { area: 'web', label: 'For websites' },
+  { area: 'brand', label: 'For brands' },
+  { area: 'campaign', label: 'For campaigns' },
+] as const;
+
 export default function PricingPage() {
   const [open, setOpen] = useState<string | null>(null);
   const [showEstimator, setShowEstimator] = useState(false);
-  const visiblePackages = useMemo(() => PACKAGES.filter((p) => !p.unlisted), []);
+  const visiblePackages = useMemo(() => PACKAGES.filter((p) => !p.unlisted).sort((a, b) => a.order - b.order), []);
 
   return (
     <>
@@ -69,7 +75,19 @@ export default function PricingPage() {
               </div>
             );
           })}
-          <p className="small muted" style={{ marginTop: 'var(--space-5)' }}>Website work starts at {naira(85000)}. Rush delivery adds {naira(30000)}. Web + brand bundles get a modest discount when scoped together.</p>
+          <h2 className="display" style={{ fontSize: 'var(--type-2xl)' }}>Extras</h2>
+          <p className="lede">Add any of these to a package. Each one is a fixed price.</p>
+          <div className="extra-list">
+            {EXTRA_GROUPS.map((g) => (
+              <div key={g.area}>
+                <h3>{g.label}</h3>
+                <ul>
+                  {ADD_ONS.filter((a) => a.area === g.area).map((a) => <li key={a.key}><span>{a.name}</span><strong>{naira(a.price)}</strong></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="small muted" style={{ marginTop: 'var(--space-5)' }}>Website work starts at {startPrice('landing-page')}. Rush delivery adds {RUSH_RATE * 100}%. Web + brand bundles get a modest discount when scoped together.</p>
           <div className="cta-row">
             <button type="button" className="button button--primary" onClick={() => setShowEstimator((v) => !v)} aria-expanded={showEstimator}>
               {showEstimator ? 'Hide job ticket' : 'Build your price with the job ticket'}

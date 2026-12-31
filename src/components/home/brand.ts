@@ -1,9 +1,9 @@
 /** The visitor's brand, as it travels through the homepage film. */
 export const INKS = [
   { name: 'Red', a: '#CF1B0F', b: '#FFE9DC' },
-  { name: 'Green', a: '#0B5D3F', b: '#E4F28A' },
+  { name: 'Green', a: '#0B5D3F', b: '#CDF5DC' },
   { name: 'Blue', a: '#1B36C9', b: '#FFD9E6' },
-  { name: 'Black', a: '#16140F', b: '#FFC21A' },
+  { name: 'Black', a: '#16140F', b: '#86BEFF' },
 ] as const;
 
 export function displayName(name: string): string {

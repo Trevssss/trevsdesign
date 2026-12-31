@@ -59,9 +59,9 @@ function BriefForm() {
     if (!svc && !pkg && !est && !opt && !biz) return;
     const map: Record<string, string> = {
       website: 'Website design', web: 'Website design', branding: 'Logo and brand identity', brand: 'Logo and brand identity',
-      graphics: 'Flier / poster / social media', campaign: 'Flier / poster / social media', bundle: 'Website + brand bundle',
+      graphics: 'Flier / poster / social media', campaign: 'Flier / poster / social media', bundle: 'Website + brand bundle', care: 'Website care',
     };
-    const bits = [pkg ? `Package: ${pkg}` : '', opt ? `Option: ${opt}` : '', est ? `Estimate: ₦${Number(est).toLocaleString('en-NG')}` : ''].filter(Boolean);
+    const bits = [pkg ? `Package: ${pkg}` : '', opt ? `Option: ${opt}` : '', params.get('scope') ? `Scope: ${params.get('scope')!.slice(0, 600)}` : '', est ? `Estimate: ₦${Number(est).toLocaleString('en-NG')}` : ''].filter(Boolean);
     setDraft((prev) => ({
       ...prev,
       service: svc ? (map[svc] ?? svc) : prev.service,
@@ -197,10 +197,10 @@ function BriefForm() {
             <label className="field-label" htmlFor="budget">Approximate budget</label>
             <select className="input" id="budget" name="budget" required value={draft.budget} onChange={(e) => set('budget', e.target.value)}>
               <option value="">Choose a range</option>
-              <option>₦10,000 – ₦75,000</option>
-              <option>₦75,000 – ₦200,000</option>
-              <option>₦200,000 – ₦450,000</option>
-              <option>₦450,000+</option>
+              <option>₦25,000 – ₦150,000</option>
+              <option>₦150,000 – ₦450,000</option>
+              <option>₦450,000 – ₦1,000,000</option>
+              <option>₦1,000,000+</option>
               <option>USD / International</option>
             </select>
           </div>

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROJECTS } from '@/content/projects';
+import { startPrice } from '@/content/packages';
 import { PROCESS_STEPS } from '@/content/process';
 import { SITE, whatsappLink } from '@/content/site';
 import { WallFilm } from './WallFilm';
@@ -20,10 +21,10 @@ const SharedEstimator = dynamic(() => import('@/components/estimator/SharedEstim
 });
 
 const JOBS = [
-  { verb: 'Stop', what: 'Fliers, posters and social campaigns', price: 'From ₦10,000', href: '/services/campaign' },
-  { verb: 'Remember', what: 'Logos and full brand identity', price: 'From ₦35,000', href: '/services/brand' },
-  { verb: 'Act', what: 'Landing pages, business sites and shops', price: 'From ₦85,000', href: '/services/web' },
-  { verb: 'Stay', what: 'Updates, backups and monitoring after launch', price: 'From ₦25,000 a month', href: '/services/care' },
+  { verb: 'Stop', what: 'Fliers, posters and social campaigns', price: `From ${startPrice('single-flier')}`, href: '/services/campaign' },
+  { verb: 'Remember', what: 'Logos and full brand identity', price: `From ${startPrice('starter-logo')}`, href: '/services/brand' },
+  { verb: 'Act', what: 'Landing pages, business sites and shops', price: `From ${startPrice('landing-page')}`, href: '/services/web' },
+  { verb: 'Stay', what: 'Updates, backups and monitoring after launch', price: `From ${startPrice('care')} a month`, href: '/services/care' },
 ];
 
 /** Each piece gets a field taken from its own artwork. */
@@ -164,7 +165,7 @@ export function WallHome() {
       <section className="estimate-band" id="estimate" aria-labelledby="estimate-title">
         <div className="container">
           <h2 id="estimate-title" className="shout">Know the price before you say hello</h2>
-          <p className="lede">Choose a service, set the scope and read the planning estimate. No email address needed.</p>
+          <p className="lede">Choose a service, set the scope, tick the extras and read the planning estimate. No email address needed.</p>
           <div ref={panel} className="estimate-panel">{estimator && <SharedEstimator />}</div>
         </div>
       </section>

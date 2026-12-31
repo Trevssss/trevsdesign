@@ -8,12 +8,11 @@ These were internal “Proof we need to collect” items on the public Work page
 - Get written client approval before publishing any client project or result.
 - Confirm which work stays labelled “Studio concept”.
 - Ask Trevor for any missing website-care details (response window/SLA) if he wants to publish them.
-- Ask Trevor whether the Website + Brand Bundle should align with the estimator's bundle math or stay as the builder-only From ₦280,000 package.
 
 ## Decisions made (logged)
 1. Business name changed everywhere to “Trevs Design” (the one allowed business-detail change).
-2. Website care shown consistently using only existing facts: Care ₦25,000/month (minor updates, backups, uptime monitoring; excludes domain and hosting) and Growth care ₦50,000/month (everything in Care, SEO fixes, reports, priority support; excludes domain and hosting).
-3. Both existing pricing systems (pricing builder and /estimate) kept with identical rules and prices until Trevor confirms the bundle model.
+2. Website care shown consistently using only existing facts: Care (minor updates, backups, uptime monitoring; excludes domain and hosting) and Growth care (everything in Care, SEO fixes, reports, priority support; excludes domain and hosting).
+3. All prices, extras and estimator rules live in `src/content/packages.ts`. The estimator, price list and page copy read from it, so change a price there only.
 4. Case-study layer viewer activates only where real source layers exist; otherwise case pages show the finished artwork and written problem/response. No fake layers.
 5. Card payments are not used. Bank transfer and the booking flow stay live.
 6. Client project room and studio desk use Supabase auth/RLS when configured; no fake sign-in or invented project data.

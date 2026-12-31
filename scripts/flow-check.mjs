@@ -23,14 +23,27 @@ const dark = await page.evaluate(() => document.documentElement.dataset.theme);
 if (dark !== 'dark') issues.push('dark toggle failed');
 await page.getByRole('button', { name: 'Switch to light pages' }).click();
 
-// Estimator flow on home -> four options and share link
+// Estimator flow on home: extras raise the total, brief suggests extras, three options
 await page.locator('#estimate').scrollIntoViewIfNeeded();
 await page.getByRole('button', { name: 'Website development' }).first().click();
-await page.getByRole('button', { name: 'Next' }).first().click();
-await page.getByRole('button', { name: 'Next' }).first().click();
+const est = page.locator('#estimate');
+const total = async () => Number((await est.locator('.ticket-total .price').innerText()).replace(/\D/g, ''));
+await est.getByRole('button', { name: 'Next' }).click();
+if (await total() !== 180000) issues.push('landing page start ' + await total());
+await est.getByRole('radio', { name: /Business website/ }).check();
+await est.getByLabel('Number of pages').selectOption('10');
+if (await total() !== 610000) issues.push('page count ignored ' + await total());
+await est.getByLabel('Design finish').selectOption('custom');
+await est.getByLabel('Timeline').selectOption('rush');
+await est.getByRole('button', { name: 'Next' }).click();
+await est.getByRole('checkbox', { name: /Booking/ }).check();
+await est.getByRole('button', { name: 'Next' }).click();
+await est.getByLabel('Project brief').fill('It also needs a newsletter');
+await est.getByRole('checkbox', { name: /Newsletter/ }).check();
+if (await total() !== 1192000) issues.push('estimate total ' + await total());
 await page.getByRole('button', { name: 'See estimate' }).first().click();
 const optionCount = await page.locator('#estimate .option-card').count();
-if (optionCount !== 4) issues.push(`estimator options: ${optionCount}`);
+if (optionCount !== 3) issues.push(`estimator options: ${optionCount}`);
 const ticketPrice = await page.locator('#estimate .ticket-total .price').innerText();
 if (!ticketPrice.includes('₦')) issues.push('estimator price missing naira');
 

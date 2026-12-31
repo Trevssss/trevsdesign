@@ -3,7 +3,7 @@
 import sharp from 'sharp';
 import fs from 'node:fs';
 
-const WALL = '#FFC21A';
+const WALL = '#86BEFF';
 const INK = '#11100E';
 fs.mkdirSync('public/wall', { recursive: true });
 

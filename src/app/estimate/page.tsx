@@ -6,7 +6,7 @@ import { SharedEstimator } from '@/components/estimator/SharedEstimator';
 export default function EstimatePage() {
   return (
     <>
-      <PageHead title="Price your project before we talk" lede="Four questions, no email address. You get a planning estimate and four options to compare, and your choice carries into the enquiry form." />
+      <PageHead title="Price your project before we talk" lede="No email address needed. Set the scope, tick the extras and compare three options. Your choice carries into the enquiry form." />
 
       <section className="section">
         <div className="container">

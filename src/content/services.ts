@@ -1,3 +1,5 @@
+import { startPrice } from './packages';
+
 export type ServiceSlug = "web" | "brand" | "campaign" | "care";
 
 export type ServiceStep = { index: string; title: string; text: string };
@@ -46,7 +48,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     method: "Structure, conversion, build",
     indexDescription:
       "For businesses that need a clear, credible digital home and a smoother path from visit to enquiry.",
-    indexList: ["Landing pages", "Business websites", "CMS-ready builds", "E-commerce and custom web apps"],
+    indexList: ["Landing pages", "Business websites", "Website redesigns", "Online stores and custom web apps"],
     indexCta: "View web packages",
     packagesHeading: "Choose the level your current stage needs.",
     packagesIntro:
@@ -93,7 +95,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     method: "Position, system, apply",
     indexDescription:
       "For founders and growing teams that need a distinct, consistent look across everything they put out.",
-    indexList: ["Logo systems", "Colour and typography", "Mini brand guidelines", "Launch and social kits"],
+    indexList: ["Logo systems", "Full brand identity", "Packaging design", "Company profiles and pitch decks"],
     indexCta: "View brand packages",
     packagesHeading: "From a strong first mark to a complete system.",
     packagesIntro:
@@ -138,7 +140,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     method: "Message, system, output",
     indexDescription:
       "For launches, events and ongoing campaigns that need focused creative without losing the brand thread.",
-    indexList: ["Single fliers", "Campaign packs", "Print-ready artwork", "Monthly social retainers"],
+    indexList: ["Single fliers and campaign packs", "Banners, billboards and signage", "Motion graphics", "Monthly social retainers"],
     indexCta: "View campaign packages",
     packagesHeading: "Start with one asset or build a complete campaign set.",
     packagesIntro:
@@ -191,12 +193,12 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       {
         index: "01 / CARE",
         title: "Keep it current",
-        text: "Care is ₦25,000/month for minor updates, backups and uptime monitoring.",
+        text: `Care is ${startPrice('care')}/month for minor updates, backups and uptime monitoring.`,
       },
       {
         index: "02 / GROWTH CARE",
         title: "Keep it improving",
-        text: "Growth care is ₦50,000/month and adds SEO fixes, reports and priority support.",
+        text: `Growth care is ${startPrice('growth-care')}/month and adds SEO fixes, reports and priority support.`,
       },
       {
         index: "03 / EXCLUSIONS",
@@ -211,8 +213,8 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     closingText:
       "Care covers minor updates, backups and uptime monitoring. Growth care includes everything in Care, plus SEO fixes, reports and priority support.",
     closingBullets: [
-      "Care: ₦25,000/month — minor updates, backups, uptime monitoring",
-      "Growth care: ₦50,000/month — everything in Care, SEO fixes, reports, priority support",
+      `Care: ${startPrice('care')}/month — minor updates, backups, uptime monitoring`,
+      `Growth care: ${startPrice('growth-care')}/month — everything in Care, SEO fixes, reports, priority support`,
       "Domain and hosting are excluded from both plans",
     ],
   },

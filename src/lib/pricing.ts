@@ -1,293 +1,102 @@
 /**
- * Pure pricing logic mirrored from the original `site.js` pricing builder and
- * home estimator, using `src/content/packages.ts` as the single source of truth.
- * This module has no React, DOM or network dependencies — easy to unit test.
+ * Pure pricing logic. Every number comes from src/content/packages.ts.
+ * No React, DOM or network dependencies, so it is easy to unit test.
  */
+import {
+  ADD_ONS, ESTIMATOR_KINDS, ESTIMATOR_SERVICES, FINISHES, RUSH_RATE, SIZE_RULES, getPackage,
+  type AddOn, type EstimatorService,
+} from '../content/packages';
 
-import { PACKAGES, PRICING_TUNING, BUILDER_PACKAGE_KEYS, type PackageDef } from '../content/packages';
+export type Timeline = 'normal' | 'rush';
 
-export type BuilderCategory = 'graphics' | 'web';
-
-interface BuilderInputs {
-  category: BuilderCategory;
-  packageKey: string;
-  complexity: string;
-  pages?: string;
-  timeline: string;
+export interface Scope {
+  service: EstimatorService;
+  kind: string;
+  size: number;
+  finish: string;
+  addOns: string[];
+  timeline: Timeline;
 }
 
-interface BuilderResult {
-  package: PackageDef | null;
-  price: number;
-  summary: string[];
-  includes: string[];
-  exclusions: string;
-  serviceSlug: string;
+export interface EstimateLine { label: string; amount: number }
+export interface Estimate { lines: EstimateLine[]; total: number }
+
+const AREAS: Record<EstimatorService, AddOn['area'][]> = {
+  website: ['web'], branding: ['brand'], graphics: ['campaign'], bundle: ['web', 'brand'],
+};
+
+export function addOnsFor(service: EstimatorService, kind: string): AddOn[] {
+  return ADD_ONS.filter((a) =>
+    AREAS[service].includes(a.area) && !a.notFor?.includes(kind) && (!a.onlyFor || a.onlyFor.includes(kind)));
 }
 
-/**
- * Pricing builder (pricing.html). Every select change updates price + scope.
- */
-export function computePricingBuilder(inputs: BuilderInputs): BuilderResult {
-  const { pageCosts, webComplexity, graphicComplexity, rushFee, minWebsite } =
-    PRICING_TUNING.builder;
-
-  const { category, packageKey, complexity, timeline } = inputs;
-  const pages = inputs.pages ?? '6';
-  const rule = PACKAGES.find((p) => p.builderKey === packageKey);
-
-  if (!rule) {
-    return {
-      package: null,
-      price: 0,
-      summary: [],
-      includes: [],
-      exclusions: '',
-      serviceSlug: category === 'web' ? 'website' : 'branding',
-    };
-  }
-
-  let price = rule.priceMin;
-  const summaryParts = [rule.name];
-
-  if (category === 'graphics') {
-    price += graphicComplexity[complexity as keyof typeof graphicComplexity] ?? 0;
-    summaryParts.push(
-      complexity === 'simple'
-        ? 'Simple scope'
-        : `${complexity.charAt(0).toUpperCase()}${complexity.slice(1)} scope`
-    );
-  } else {
-    const pc = pageCosts[pages as keyof typeof pageCosts] ?? 0;
-    price += pc + (webComplexity[complexity as keyof typeof webComplexity] ?? 0);
-    price = Math.max(price, minWebsite);
-    summaryParts.push(pages === '1' ? '1 page' : `${pages} pages`);
-    summaryParts.push(
-      `${complexity.charAt(0).toUpperCase()}${complexity.slice(1)} complexity`
-    );
-  }
-
-  if (timeline === 'rush') {
-    price += rushFee;
-    summaryParts.push('Rush delivery');
-  }
-
-  const serviceSlug =
-    category === 'web'
-      ? 'website'
-      : ['single-flier', 'campaign-pack', 'social-retainer'].includes(packageKey)
-        ? 'graphics'
-        : 'branding';
-
-  const exclusions = rule.builderExclusions ?? rule.excludes;
-
+/** Makes any scope valid: unknown or unavailable choices fall back to what the package includes. */
+export function normaliseScope(input: Partial<Scope> & { service: EstimatorService }): Scope {
+  const kinds = ESTIMATOR_KINDS[input.service];
+  const kind = input.kind && kinds.includes(input.kind) ? input.kind : kinds[0];
+  const rule = SIZE_RULES[kind];
+  const size = rule ? (rule.options.find((o) => o.value === input.size)?.value ?? rule.included) : 1;
+  const available = addOnsFor(input.service, kind).map((a) => a.key);
   return {
-    package: rule,
-    price,
-    summary: summaryParts,
-    includes: rule.includes,
-    exclusions,
-    serviceSlug,
+    service: input.service,
+    kind,
+    size,
+    finish: FINISHES.find((f) => f.value === input.finish)?.value ?? 'standard',
+    addOns: available.filter((k) => input.addOns?.includes(k)),
+    timeline: input.timeline === 'rush' ? 'rush' : 'normal',
   };
 }
 
-/**
- * Home /estimate engine. Chooses service first; no price shown before that.
- * Free-text brief detection: pages, commerce, booking, dashboard, brand, motion.
- */
-export interface EstimateInputs {
-  service: 'website' | 'branding' | 'graphics' | 'bundle' | null;
-  pages?: string;
-  complexity?: string;
-  timeline: 'normal' | 'rush';
-  prompt?: string;
+const round = (n: number) => Math.ceil(n / 1000) * 1000;
+
+export function calculateEstimate(input: Scope): Estimate {
+  const scope = normaliseScope(input);
+  const pkg = getPackage(scope.kind);
+  const lines: EstimateLine[] = [{ label: pkg.name, amount: pkg.priceMin }];
+
+  const rule = SIZE_RULES[scope.kind];
+  if (rule && scope.size > rule.included) {
+    const option = rule.options.find((o) => o.value === scope.size)!;
+    lines.push({ label: option.label, amount: (scope.size - rule.included) * rule.each });
+  }
+
+  const core = lines.reduce((sum, l) => sum + l.amount, 0);
+  const finish = FINISHES.find((f) => f.value === scope.finish)!;
+  if (finish.rate) lines.push({ label: finish.label.split(':')[0], amount: round(core * finish.rate) });
+
+  for (const addOn of ADD_ONS) if (scope.addOns.includes(addOn.key)) lines.push({ label: addOn.name, amount: addOn.price });
+
+  const subtotal = lines.reduce((sum, l) => sum + l.amount, 0);
+  if (scope.timeline === 'rush') lines.push({ label: 'Rush delivery', amount: round(subtotal * RUSH_RATE) });
+
+  return { lines, total: lines.reduce((sum, l) => sum + l.amount, 0) };
 }
 
-export interface EstimateResult {
-  base: number;
-  service: string;
-  serviceLabel: string;
-  pages: number;
-  complexity: string;
-  findings: string[];
-  reasonParts: string[];
-  options: EstimateOption[];
+/** Extras a written brief mentions. The visitor decides whether to add them. */
+export function suggestAddOns(brief: string, service: EstimatorService, kind: string): AddOn[] {
+  const text = brief.toLowerCase();
+  return addOnsFor(service, kind).filter((a) => a.match?.test(text));
 }
 
 export interface EstimateOption {
   key: string;
   label: string;
-  price?: number;
   note: string;
   benefits: string[];
   recommended: boolean;
-  factor: number;
+  price: number;
 }
 
-const pageCosts = PRICING_TUNING.estimator.pageCosts;
-const websiteComplexity = PRICING_TUNING.estimator.websiteComplexity;
-const brandingComplexity = PRICING_TUNING.estimator.brandingComplexity;
-const graphicsComplexity = PRICING_TUNING.estimator.graphicsComplexity;
-const bundleComplexity = PRICING_TUNING.estimator.bundleComplexity;
-const { rushFee, minWebsite, optionFactors } = PRICING_TUNING.estimator;
+const OPTIONS = [
+  { key: 'scoped', label: 'As scoped', factor: 1, note: 'Everything on your ticket.', benefits: ['Full ticket scope', 'Revision rounds in the package'], recommended: false },
+  { key: 'plus', label: 'Plus', factor: 1.15, note: 'More room to refine the work.', benefits: ['Full ticket scope', 'One extra revision round', 'Recorded handover walkthrough'], recommended: true },
+  { key: 'priority', label: 'Priority', factor: 1.35, note: 'More of our time, sooner.', benefits: ['Full ticket scope', 'Two extra revision rounds', 'First place in the work queue', 'Handover call with Trevor'], recommended: false },
+];
 
-export function analysePrompt(
-  prompt: string | null,
-  currentService: 'website' | 'branding' | 'graphics' | 'bundle'
-) {
-  const text = (prompt ?? '').toLowerCase();
-  const findings: string[] = [];
-  let service = currentService;
-  let pages = 6;
-  let complexity = 'standard';
-
-  if (/(ecommerce|e-commerce|online shop|checkout|payment|store)/.test(text)) {
-    service = 'website';
-    complexity = 'ecommerce';
-    findings.push('commerce or payment flow');
-  } else if (/(booking|appointment|calendar|reservation)/.test(text)) {
-    complexity = complexity === 'ecommerce' ? complexity : 'advanced';
-    findings.push('booking or scheduling');
-  } else if (/(dashboard|portal|login|authentication|web app|database)/.test(text)) {
-    complexity = complexity === 'ecommerce' ? complexity : 'advanced';
-    findings.push('dashboard or account functionality');
-  }
-
-  if (/(\blogo\b|\bbrand identity\b|\bbranding\b)/.test(text) && !/(website|web site|landing page|ecommerce|shop)/.test(text)) {
-    service = 'branding';
-    findings.push('brand identity');
-  } else if (/(\bflier\b|\bflyer\b|\bposter\b|\bsocial media\b|\bcampaign\b)/.test(text) && !/(website|web site|landing page)/.test(text)) {
-    service = 'graphics';
-    findings.push('campaign graphic');
-  } else if (/(\bbrand\b|\blogo\b)/.test(text) && /(website|web site|landing page)/.test(text)) {
-    service = 'bundle';
-    findings.push('brand and website bundle');
-  }
-
-  const pageMatch = text.match(/(\d{1,2})\s*(?:pages?|screens?)/);
-  if (pageMatch) {
-    const detectedPages = Number(pageMatch[1]);
-    pages = detectedPages <= 1 ? 1 : detectedPages <= 3 ? 3 : detectedPages <= 6 ? 6 : detectedPages <= 10 ? 10 : 12;
-    findings.push(`${detectedPages} page${detectedPages === 1 ? '' : 's'} mentioned`);
-  } else if (/(one page|single page|landing page)/.test(text)) {
-    pages = 1;
-    findings.push('single-page scope');
-  }
-
-  if (/(\bmotion\b|\banimation\b|\banimated\b)/.test(text)) {
-    complexity = complexity === 'ecommerce' ? complexity : 'advanced';
-    findings.push('motion or animation');
-  }
-
-  if (/(\benterprise\b|\bbespoke\b|\bcustom system\b)/.test(text)) {
-    complexity = 'ecommerce';
-    findings.push('bespoke system');
-  }
-
-  return { service, pages, complexity, findings };
+export function renderOptions(total: number): EstimateOption[] {
+  return OPTIONS.map(({ factor, ...option }) => ({ ...option, price: round(Math.round(total * factor)) }));
 }
-
-export function calculateBase(
-  service: string,
-  pages: number,
-  complexity: string,
-  timeline: 'normal' | 'rush'
-): number {
-  const pageKey = String(pages) as keyof typeof pageCosts;
-  const pageCost = pageCosts[pageKey] ?? 0;
-  const rushCost = timeline === 'rush' ? rushFee : 0;
-
-  let base = 0;
-  switch (service) {
-    case 'website':
-      base = 85000 + pageCost + (websiteComplexity[complexity as keyof typeof websiteComplexity] ?? 0) + rushCost;
-      break;
-    case 'branding':
-      base = 35000 + (brandingComplexity[complexity as keyof typeof brandingComplexity] ?? 0) + rushCost;
-      break;
-    case 'graphics':
-      base = 10000 + (graphicsComplexity[complexity as keyof typeof graphicsComplexity] ?? 0) + rushCost;
-      break;
-    case 'bundle':
-      base = 110000 + pageCost + (bundleComplexity[complexity as keyof typeof bundleComplexity] ?? 0) + rushCost;
-      break;
-    default:
-      base = 0;
-  }
-
-  if ((service === 'website' || service === 'bundle') && base < minWebsite) {
-    base = minWebsite;
-  }
-  return Math.ceil(base / 1000) * 1000;
-}
-
-export const ESTIMATOR_OPTION_DATA: EstimateOption[] = [
-  {
-    key: 'essential',
-    label: 'Essential',
-    factor: 0.82,
-    note: 'A focused, affordable starting point.',
-    benefits: ['Core scope only', 'One revision round', 'Standard delivery'],
-    recommended: false,
-  },
-  {
-    key: 'lean',
-    label: 'Lean & focused',
-    factor: 0.92,
-    note: 'A little more polish without excess.',
-    benefits: ['Core scope', 'Two revision rounds', 'Basic launch support'],
-    recommended: false,
-  },
-  {
-    key: 'recommended',
-    label: 'Recommended',
-    factor: 1,
-    note: 'The strongest balance of scope and value.',
-    benefits: ['Full agreed scope', 'Two revision rounds', 'SEO / handover basics'],
-    recommended: true,
-  },
-  {
-    key: 'premium',
-    label: 'Premium',
-    factor: 1.28,
-    note: 'More polish, depth and launch support.',
-    benefits: ['Expanded interactions', 'Three revision rounds', 'Priority handover'],
-    recommended: false,
-  },
-] as const;
-
-export function renderOptions(base: number, service: string): EstimateOption[] {
-  const isWebsite = service === 'website' || service === 'bundle';
-  return ESTIMATOR_OPTION_DATA.map((option) => {
-    const price = isWebsite
-      ? Math.max(minWebsite, Math.ceil(base * option.factor / 1000) * 1000)
-      : Math.ceil(base * option.factor / 1000) * 1000;
-    return { ...option, price };
-  });
-}
-
-export const ESTIMATOR_SERVICES = [
-  { value: 'website', label: 'Website development' },
-  { value: 'branding', label: 'Logo / brand identity' },
-  { value: 'graphics', label: 'Flier / campaign graphics' },
-  { value: 'bundle', label: 'Website + brand bundle' },
-] as const;
-
-export const serviceLabels: Record<string, string> = {
-  website: 'Website development',
-  branding: 'Brand identity',
-  graphics: 'Campaign graphics',
-  bundle: 'Website + brand bundle',
-};
 
 export function serviceLabel(value: string): string {
-  return serviceLabels[value] ?? value;
-}
-
-export function builderPackageKeys(category: BuilderCategory): string[] {
-  return BUILDER_PACKAGE_KEYS[category];
-}
-
-export function packageForKey(slug: string): PackageDef | undefined {
-  return PACKAGES.find((p) => p.slug === slug || p.builderKey === slug);
+  return ESTIMATOR_SERVICES.find((s) => s.value === value)?.label ?? value;
 }
