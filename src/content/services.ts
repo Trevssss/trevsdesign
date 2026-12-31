@@ -28,7 +28,7 @@ export type ServiceDetail = {
 
 export const SERVICES_INDEX = {
   eyebrow: "Services / Built around the job",
-  title: "Design that makes the next decision easier.",
+  title: "Pick one job, or build the brand and website together.",
   lede: "Choose a focused starting point or combine brand and web for a more coherent launch.",
 };
 

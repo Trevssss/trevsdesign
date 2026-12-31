@@ -50,7 +50,8 @@ function BriefForm() {
     const pkg = params.get('package');
     const est = params.get('estimate');
     const opt = params.get('option');
-    if (!svc && !pkg && !est && !opt) return;
+    const biz = params.get('name')?.trim().slice(0, 60);
+    if (!svc && !pkg && !est && !opt && !biz) return;
     const map: Record<string, string> = {
       website: 'Website design', web: 'Website design', branding: 'Logo and brand identity', brand: 'Logo and brand identity',
       graphics: 'Flier / poster / social media', campaign: 'Flier / poster / social media', bundle: 'Website + brand bundle',
@@ -59,7 +60,13 @@ function BriefForm() {
     setDraft((prev) => ({
       ...prev,
       service: svc ? (map[svc] ?? svc) : prev.service,
-      message: prev.message || (bits.length ? `I would like to continue with this configuration.\n${bits.join('\n')}\n\nProject details:\n` : ''),
+      message:
+        prev.message ||
+        (biz
+          ? `Business name: ${biz}\n\nProject details:\n`
+          : bits.length
+            ? `I would like to continue with this configuration.\n${bits.join('\n')}\n\nProject details:\n`
+            : ''),
     }));
   }, [params]);
 

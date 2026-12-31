@@ -18,6 +18,7 @@ export default function ClientRoomPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [proofs, setProofs] = useState<Proof[]>([]);
+  const [signedUrls, setSignedUrls] = useState<Record<string, string>>({});
   const [comments, setComments] = useState<Comment[]>([]);
   const [activeProof, setActiveProof] = useState<string | null>(null);
   const [pin, setPin] = useState<{ x: number; y: number } | null>(null);
@@ -32,6 +33,18 @@ export default function ClientRoomPage() {
     ]);
     setMilestones((m.data as Milestone[]) ?? []);
     setProofs((p.data as Proof[]) ?? []);
+    // The proofs bucket is private: issue short-lived signed URLs for the signed-in client.
+    const paths = ((p.data as Proof[]) ?? []).map((x) => x.file_path).filter(Boolean);
+    if (paths.length) {
+      const signed = await sb.storage.from('proofs').createSignedUrls(paths, 3600);
+      const map: Record<string, string> = {};
+      for (const item of signed.data ?? []) {
+        if (item.path && item.signedUrl) map[item.path] = item.signedUrl;
+      }
+      setSignedUrls(map);
+    } else {
+      setSignedUrls({});
+    }
     if (p.data && p.data.length) {
       const c = await sb.from('comments').select('*').in('proof_id', p.data.map((x) => x.id));
       setComments((c.data as Comment[]) ?? []);
@@ -111,10 +124,7 @@ export default function ClientRoomPage() {
     if (selected) await loadData(sb, selected);
   };
 
-  const proofUrl = (path: string) => {
-    if (!configured) return '';
-    return createClient().storage.from('proofs').getPublicUrl(path).data.publicUrl;
-  };
+  const proofUrl = (path: string) => signedUrls[path] ?? '';
 
   return (
     <>

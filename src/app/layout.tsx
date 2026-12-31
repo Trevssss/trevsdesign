@@ -50,8 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-NG" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#F5F1E8" />
-        <link rel="preload" href="/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -64,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <header className="site-header">
-          <Link href="/" className="wordmark" aria-label={`${SITE.name} home`}>
+          <Link href="/" className="wordmark">
             <span className="td-mark" aria-hidden="true">TD</span>
             <span>TREVS DESIGN<small>{SITE.tagline}</small></span>
           </Link>

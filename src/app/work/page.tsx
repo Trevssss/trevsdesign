@@ -16,7 +16,7 @@ export default function WorkPage() {
       <section className="section section--tight">
         <div className="container">
           <p className="eyebrow">Work / Selected projects</p>
-          <h1 className="display">Every project begins with a problem worth solving.</h1>
+          <h1 className="display">Each piece started with something people needed to notice.</h1>
           <p className="lede">These examples show the range of our thinking. Concept work is clearly labelled until a client approves publication.</p>
           <div className="brass-line" style={{ marginBottom: 'var(--space-4)' }} />
           <div className="work-filters" aria-label="Filter portfolio">
