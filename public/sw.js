@@ -1,5 +1,5 @@
 /* Trevs Design - installable offline shell */
-const CACHE = 'trevs-wall-v2';
+const CACHE = 'trevs-wall-v3';
 const PRECACHE = [
   '/',
   '/offline',

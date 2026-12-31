@@ -27,12 +27,12 @@ The site is a painted wall with real work pasted on it. Services are told as wha
 - **Big Shoulders Display 900**, uppercase, line height 0.82 to 0.9. Headlines only.
 - **Bricolage Grotesque** for everything read. Sentence case.
 - The display face has no naira sign, so prices are always set in Bricolage (`.price`).
-- The whole scale hangs off `html { font-size: 93.75% }`, which keeps the site opening slightly zoomed out. Do not use CSS `zoom`: it breaks pinned scenes.
+- The whole scale hangs off `html { font-size: 84% }` (87.5% on phones), because Trevor wants the site to feel zoomed out. Headline sizes in `vw` need changing separately. Do not use CSS `zoom`: it breaks pinned scenes.
 
 Trevor does not like yellow. Do not bring it back.
 
 ## Shape
-Square corners. Shadows only under paper. Paper may sit up to 7 degrees off square, text blocks never more than 2.
+Controls are curved: buttons, tabs, header and dock are pills (`--round`), fields use `--round-field`, cards use `--round-card`. Pasted paper and posters keep square corners. Shadows only under paper and the phone dock. Paper may sit up to 7 degrees off square, text blocks never more than 2.
 
 ## Homepage storyboard
 | Scene | What is seen | What moves |
