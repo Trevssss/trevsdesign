@@ -1,11 +1,11 @@
 'use client';
 
+import { PageHead } from '@/components/PageHead';
 import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { PACKAGES } from '@/content/packages';
 import { packagePriceText, naira } from '@/lib/money';
 import { SharedEstimator } from '@/components/estimator/SharedEstimator';
-import { CropMarks } from '@/components/shell/ShellEnhancements';
 
 const GROUPS: { key: string; label: string; note: string }[] = [
   { key: 'web', label: 'Website', note: 'Fast, clear websites that make the next action obvious.' },
@@ -21,14 +21,7 @@ export default function PricingPage() {
 
   return (
     <>
-      <section className="section section--tight">
-        <div className="container">
-          <p className="eyebrow">Pricing / Proof list</p>
-          <h1 className="display">Choose your service. Build your price.</h1>
-          <p className="lede">Every starting price is below. Open a row for scope and exclusions, or use the job ticket to price your own combination. Final scope and timelines are confirmed after a short discovery call.</p>
-          <div className="colour-bar" aria-hidden="true"><span /><span /><span /><span /></div>
-        </div>
-      </section>
+      <PageHead title="Every starting price, on the wall" lede="Open a row to see what is included and what is not. We confirm the final scope and timeline after a short discovery call." />
 
       <section className="section">
         <div className="container">
@@ -38,15 +31,14 @@ export default function PricingPage() {
             return (
               <div key={group.key} className="price-group reveal">
                 <div className="price-group-head">
-                  <p className="eyebrow" style={{ marginBottom: 'var(--space-1)' }}>{group.label}</p>
-                  <p className="small muted" style={{ margin: 0 }}>{group.note}</p>
+                  <h2>{group.label}</h2>
+                  <p className="muted">{group.note}</p>
                 </div>
                 <div className="price-list">
                   {items.map((pkg) => {
                     const isOpen = open === pkg.slug;
                     return (
                       <div key={pkg.slug} className={`price-row-wrap${isOpen ? ' is-open' : ''}`}>
-                        {isOpen && <CropMarks />}
                         <button
                           type="button"
                           className="price-row"
@@ -90,7 +82,6 @@ export default function PricingPage() {
       {showEstimator && (
         <section className="section" style={{ background: 'var(--color-surface-raised)', borderBlock: '1px solid var(--color-border)' }}>
           <div className="container">
-            <p className="eyebrow">Job ticket / Shared with home</p>
             <h2 className="display" style={{ fontSize: 'var(--type-2xl)' }}>Price your project before we talk.</h2>
             <Suspense fallback={<p className="small muted">Loading estimator…</p>}>
               <SharedEstimator compact />
@@ -101,7 +92,6 @@ export default function PricingPage() {
 
       <section className="section">
         <div className="container">
-          <p className="eyebrow">How we price</p>
           <h2 className="display" style={{ fontSize: 'var(--type-2xl)' }}>Scope is agreed before the clock starts.</h2>
           <p className="lede">We price the outcome, not the number of minutes. Every proposal names the deliverables, revision rounds, timeline and exclusions.</p>
           <div className="values-list">

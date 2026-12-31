@@ -150,7 +150,7 @@ export default function AdminPage() {
                   <div className="price-row" style={{ gridTemplateColumns: 'minmax(0,1fr) auto auto' }}>
                     <span className="price-name">{pkg.name} <span className="small muted">({pkg.group})</span></span>
                     <span className="price-price">{packagePriceText({ ...pkg, priceMin: prices[pkg.slug] ?? pkg.priceMin })}</span>
-                    <input className="input" type="number" min="0" step="1000" style={{ width: '140px' }} aria-label={`${pkg.name} starting price in naira`} value={prices[pkg.slug] ?? pkg.priceMin} onChange={(e) => setPrices({ ...prices, [pkg.slug]: Number(e.target.value) || 0 })} />
+                    <input className="input" type="number" min="0" step="1000" style={{ width: 'min(140px, 30vw)' }} aria-label={`${pkg.name} starting price in naira`} value={prices[pkg.slug] ?? pkg.priceMin} onChange={(e) => setPrices({ ...prices, [pkg.slug]: Number(e.target.value) || 0 })} />
                   </div>
                 </div>
               ))}

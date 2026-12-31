@@ -88,11 +88,11 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     contactService: "branding",
     eyebrow: "Brand identity / Recognise. Remember. Repeat.",
     title: "A visual system built to carry the business forward.",
-    lede: "We develop marks, colour, typography and practical brand rules that make your business feel consistent—from your first sales conversation to packaging and social content.",
+    lede: "We develop marks, colour, typography and practical brand rules that make your business feel consistent, from your first sales conversation to packaging and social content.",
     ctaLabel: "Get a brand quote",
     method: "Position, system, apply",
     indexDescription:
-      "For founders and growing teams that need a distinct, consistent visual system—not another disposable logo.",
+      "For founders and growing teams that need a distinct, consistent look across everything they put out.",
     indexList: ["Logo systems", "Colour and typography", "Mini brand guidelines", "Launch and social kits"],
     indexCta: "View brand packages",
     packagesHeading: "From a strong first mark to a complete system.",
@@ -118,7 +118,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     closingEyebrow: "Brand kit showcase",
     closingTitle: "One system, applied with purpose.",
     closingText:
-      "Logo and brand identity covers logo systems, colour and type, mini guidelines, launch and social kits. A complete identity includes usable variations, palette, typography and context—not only a logo file.",
+      "Logo and brand identity covers logo systems, colour and type, mini guidelines, launch and social kits. A complete identity includes usable variations, palette, typography and context, as well as the logo file.",
     closingBullets: [
       "Logo variations: primary, compact and monochrome marks prepared for the contexts they will actually meet.",
       "Colour + type: a restrained palette and a practical type pairing give the team rules, not just inspiration.",
@@ -132,7 +132,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     startPriceSlug: "single-flier",
     contactService: "graphics",
     eyebrow: "Campaign design / Built for attention",
-    title: "Make the launch easy to notice—and easy to understand.",
+    title: "Make the launch easy to notice and easy to understand.",
     lede: "We create focused print and social assets that carry the message, retain the brand and adapt cleanly across the formats your campaign needs.",
     ctaLabel: "Get a campaign quote",
     method: "Message, system, output",

@@ -1,3 +1,4 @@
+import { PageHead } from '@/components/PageHead';
 import { PAID_CALL, BANK, SITE } from '@/content/site';
 import { BUTTON } from '@/components/ui';
 
@@ -6,14 +7,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <section className="section section--tight">
-        <div className="container">
-          <p className="eyebrow">Booking / Paid creative call</p>
-          <h1 className="display">Pay first. Then choose a time that works.</h1>
-          <p className="lede">{PAID_CALL.summary}</p>
-          <div className="colour-bar" aria-hidden="true"><span /><span /><span /><span /></div>
-        </div>
-      </section>
+      <PageHead title="Thirty minutes with Trevor" lede={`${PAID_CALL.summary} ₦15,000, paid before we set the time.`} />
 
       <section className="section">
         <div className="container gallery-grid">

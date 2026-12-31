@@ -13,7 +13,7 @@ export const SITE = {
   whatsappNumber: "2348144438584",
   locationNote: "Nigeria + Worldwide",
   description:
-    "Trevs Design creates high-converting websites, memorable brands and campaign graphics for ambitious Nigerian and international businesses.",
+    "Trevs Design makes posters, brands and websites for businesses in Nigeria and abroad. Trevor Orji leads every project.",
 } as const;
 
 export const WHATSAPP_MESSAGE =

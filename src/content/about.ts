@@ -1,7 +1,7 @@
 export const ABOUT = {
   eyebrow: "About / Led by Trevor Orji",
   title: "A small studio with a serious view of the details.",
-  lede: "Trevs Design helps founders and growing businesses turn ambition into a clear visual system—without the distance, layers or inflated overhead of a large agency.",
+  lede: "Trevs Design is a small studio led by Trevor Orji. Founders come here for posters, brands and websites, and they deal with Trevor directly instead of an account manager.",
   briefTitle: "A small studio with a serious view of the details.",
   briefBody:
     "The studio began with the belief that design should help a business communicate and grow. Trevor leads strategy and creative direction and brings in trusted specialists where needed.",
@@ -9,7 +9,7 @@ export const ABOUT = {
   storyTitle: "Built from close work, not a big pitch.",
   story: [
     "Trevs Design began with a simple belief: good design should help a business communicate and grow, not just look attractive. Trevor leads strategy and creative direction, bringing in trusted specialists where a project needs them.",
-    "That keeps the studio responsive, accountable and close to the work—from first question to final handover.",
+    "Trevor stays on the project from the first question to the final handover.",
   ],
   valuesEyebrow: "What we stand for",
   valuesTitle: "Clarity, craft and honest partnership.",

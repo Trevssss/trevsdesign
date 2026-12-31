@@ -1,29 +1,22 @@
+import { PageHead } from '@/components/PageHead';
 import { PROCESS_INTRO, PROCESS_STEPS, FEEDBACK_RULES } from '@/content/process';
 import { BUTTON } from '@/components/ui';
-import { CropMarks } from '@/components/shell/ShellEnhancements';
 
 export default function ProcessPage() {
   return (
     <>
-      <section className="section section--tight">
-        <div className="container">
-          <p className="eyebrow">{PROCESS_INTRO.eyebrow}</p>
-          <h1 className="display">You always know what happens next.</h1>
-          <p className="lede">{PROCESS_INTRO.lede}</p>
-          <div className="colour-bar" aria-hidden="true"><span /><span /><span /><span /></div>
-        </div>
-      </section>
+      <PageHead title="You always know what happens next" lede={PROCESS_INTRO.lede} />
 
       <section className="section">
         <div className="container">
-          <div className="process-ruler">
+          <ol className="step-list">
             {PROCESS_STEPS.map((step) => (
-              <div key={step.index} className="process-stamp" data-stamp={`${step.index} · ${step.marker}`}>
-                <h2 style={{ fontSize: 'var(--type-xl)', marginTop: 'var(--space-3)' }}>{step.name}</h2>
-                <p className="small muted">{step.full}</p>
-              </div>
+              <li key={step.index}>
+                <h2>{step.name}</h2>
+                <p><span>{step.marker}</span>{step.full}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

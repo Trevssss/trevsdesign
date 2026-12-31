@@ -17,8 +17,7 @@ export default function WorkPage() {
         <div className="container">
           <p className="eyebrow">Work / Selected projects</p>
           <h1 className="display">Each piece started with something people needed to notice.</h1>
-          <p className="lede">These examples show the range of our thinking. Concept work is clearly labelled until a client approves publication.</p>
-          <div className="brass-line" style={{ marginBottom: 'var(--space-4)' }} />
+          <p className="lede">Open any piece to read the problem, the response and what was made. Studio concepts are labelled as concepts.</p>
           <div className="work-filters" aria-label="Filter portfolio">
             {WORK_FILTERS.map((f) => (
               <button
@@ -74,7 +73,7 @@ export default function WorkPage() {
               <div className="spread-caption">
                 <span className="eyebrow">Logo</span>
                 <h3>Logo projects</h3>
-                <p>No logo project is published yet. This is an honest empty state until Trevor adds an approved logo project. If you need a logo or brand identity, the process is ready.</p>
+                <p>No logo project is published yet. When a client approves one, it goes here. You can still see how we build a brand.</p>
                 <Link href="/services/brand" className="text-link">See brand identity service →</Link>
               </div>
             </article>

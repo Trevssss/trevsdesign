@@ -1,25 +1,17 @@
+import { PageHead } from '@/components/PageHead';
 import Link from 'next/link';
 import { BANK, SITE, WHATSAPP_PAYMENT_MESSAGE } from '@/content/site';
 import { BUTTON } from '@/components/ui';
-import { CropMarks } from '@/components/shell/ShellEnhancements';
 
 export default function PayPage() {
   return (
     <>
-      <section className="section section--tight">
-        <div className="container">
-          <p className="eyebrow">Payment / Agreed proposals</p>
-          <h1 className="display">Bank transfer details</h1>
-          <p className="lede">Payment details are provided after scope and a proposal are agreed.</p>
-          <div className="colour-bar" aria-hidden="true"><span /><span /><span /><span /></div>
-        </div>
-      </section>
+      <PageHead title="Pay by bank transfer" lede="Use these details once we have agreed the scope and you have a proposal." />
 
       <section className="section">
         <div className="container gallery-grid">
           <div style={{ gridColumn: 'span 7' }}>
-            <div className="ticket crop-frame is-marked">
-              <CropMarks />
+            <div className="ticket">
               <p className="eyebrow" style={{ marginTop: 0 }}>Official receiving account</p>
               <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--type-2xl)', fontWeight: 900, letterSpacing: '0.04em', marginBottom: 'var(--space-2)' }}>{BANK.accountNumber}</p>
               <p style={{ fontWeight: 700, marginBottom: 'var(--space-1)' }}>{BANK.accountName}</p>

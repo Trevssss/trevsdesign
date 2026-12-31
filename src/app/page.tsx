@@ -1,5 +1,5 @@
-﻿import { MachineHome } from '@/components/home/MachineHome';
+import { WallHome } from '@/components/home/WallHome';
 
 export default function HomePage() {
-  return <MachineHome />;
+  return <WallHome />;
 }

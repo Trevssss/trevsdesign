@@ -1,20 +1,18 @@
 /* Trevs Design - installable offline shell */
-const CACHE = 'trevs-proof-v2';
+const CACHE = 'trevs-wall-v1';
 const PRECACHE = [
   '/',
   '/offline',
   '/manifest.json',
+  '/icon.svg',
   '/icon-192.png',
-  '/icon-512.png',
-  '/og-image.png',
-  '/og-image.svg',
   '/fonts/big-shoulders-display-latin.woff2',
-  '/fonts/source-sans-3-latin.woff2',
-  '/portfolio-assets/misunderstood-editorial.webp',
-  '/portfolio-assets/born-to-stand-out.webp',
-  '/portfolio-assets/why-nigeria.webp',
-  '/portfolio-assets/quant-interface.webp',
-  '/portfolio-assets/shindys-skincare.webp'
+  '/fonts/bricolage-grotesque-latin.woff2',
+  '/wall/grain.webp',
+  '/wall/born-to-stand-out.webp',
+  '/wall/misunderstood-editorial.webp',
+  '/wall/why-nigeria.webp',
+  '/wall/shindys-skincare.webp'
 ];
 
 self.addEventListener('install', (event) => {

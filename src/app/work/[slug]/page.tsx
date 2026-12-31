@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { PROJECTS, getAdjacentProjects } from '@/content/projects';
-import { CropMarks } from '@/components/shell/ShellEnhancements';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,8 +44,7 @@ export default async function WorkDetailPage({ params }: Props) {
 
       <section className="section">
         <div className="container gallery-grid">
-          <div className="spread-image crop-frame is-marked" style={{ gridColumn: 'span 7' }}>
-            <CropMarks />
+          <div className="spread-image" style={{ gridColumn: 'span 7' }}>
             <Image src={project.image} alt={project.alt} width={project.width} height={project.height} sizes="(min-width: 900px) 58vw, 100vw" priority />
           </div>
           <div style={{ gridColumn: 'span 5' }}>
@@ -54,7 +52,7 @@ export default async function WorkDetailPage({ params }: Props) {
               {project.concept ? 'Studio concept' : 'Graphic work'}
             </span>
             <p className="small muted" style={{ marginBottom: 'var(--space-4)' }}>
-              {project.concept ? 'This is studio concept work — it is labelled as a concept and is not a client-result claim.' : 'This is selected graphic work.'}
+              {project.concept ? 'This is a studio concept, made to explore an idea. It is not client work.' : 'This is selected graphic work.'}
             </p>
             <p className="eyebrow">The problem</p>
             <p style={{ marginBottom: 'var(--space-4)' }}>{project.problem}</p>
@@ -85,7 +83,7 @@ export default async function WorkDetailPage({ params }: Props) {
                   {layers.map((layer) => (
                     <div key={layer.label} style={{ borderBottom: '1px solid var(--soft-rule)', paddingBlock: 'var(--space-2)' }}>
                       <strong>{layer.label}</strong>
-                      <Image src={layer.src} alt={`${project.title} — ${layer.label} layer`} width={700} height={990} />
+                      <Image src={layer.src} alt={`${project.title}, ${layer.label} layer`} width={700} height={990} />
                     </div>
                   ))}
                 </div>

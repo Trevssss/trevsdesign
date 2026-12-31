@@ -1,27 +1,16 @@
+import { PageHead } from '@/components/PageHead';
 import { ABOUT } from '@/content/about';
 import { BUTTON } from '@/components/ui';
-import { RegistrationTarget } from '@/components/shell/ShellEnhancements';
 
 export default function AboutPage() {
   return (
     <>
-      <section className="section section--tight">
-        <div className="container">
-          <p className="eyebrow">{ABOUT.eyebrow}</p>
-          <h1 className="display">You work with the person doing the work.</h1>
-          <p className="lede">{ABOUT.lede}</p>
-          <div className="colour-bar" aria-hidden="true"><span /><span /><span /><span /></div>
-        </div>
-      </section>
+      <PageHead title="You work with the person doing the work" lede={ABOUT.lede} art={['why-nigeria', 'misunderstood-editorial']} />
 
       <section className="section">
         <div className="container gallery-grid">
           <div style={{ gridColumn: 'span 5' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-              <RegistrationTarget size={44} />
-              <p className="eyebrow" style={{ marginBottom: 0 }}>{ABOUT.storyEyebrow}</p>
-            </div>
-            <h2 style={{ fontSize: 'var(--type-xl)', marginTop: 'var(--space-4)' }}>{ABOUT.storyTitle}</h2>
+            <h2 style={{ fontSize: 'var(--type-2xl)' }}>{ABOUT.storyTitle}</h2>
           </div>
           <div style={{ gridColumn: 'span 7' }}>
             {ABOUT.story.map((p, i) => <p key={i} style={{ marginBottom: 'var(--space-4)' }}>{p}</p>)}

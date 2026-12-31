@@ -3,10 +3,9 @@ import { SITE, WHATSAPP_MESSAGE } from '@/content/site';
 
 export default function OfflinePage() {
   return (
-    <section className="section">
+    <section className="section section--tight">
       <div className="container container--narrow">
-        <p className="eyebrow">Offline / Proof sheet</p>
-        <h1 className="display">You are offline.</h1>
+        <h1 className="display">You are offline</h1>
         <p className="lede">The pages you already opened are still available. Reconnect to load the rest of the site.</p>
         <div className="cta-row">
           <Link href="/" className="button button--primary">Try home again</Link>

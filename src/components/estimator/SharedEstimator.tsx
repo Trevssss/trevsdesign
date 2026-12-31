@@ -7,7 +7,6 @@ import { analysePrompt, calculateBase, renderOptions, serviceLabel, ESTIMATOR_SE
 import { naira } from '@/lib/money';
 import { SITE } from '@/content/site';
 import { BUTTON } from '@/components/ui';
-import { CropMarks } from '@/components/shell/ShellEnhancements';
 
 type Service = 'website' | 'branding' | 'graphics' | 'bundle';
 
@@ -71,7 +70,7 @@ export function SharedEstimator({ compact = false }: { compact?: boolean }) {
   return (
     <div className="gallery-grid" style={{ alignItems: 'start' }}>
       <div style={{ gridColumn: 'span 7' }}>
-        <p className="eyebrow">Job ticket / {stepLabels[step]} {step + 1} of 4</p>
+        <p className="eyebrow">Job ticket / step {step + 1} of 4</p>
         <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', marginBottom: 'var(--space-4)' }}>
           {stepLabels.map((label, i) => (
             <button key={label} type="button" onClick={() => setStep(i)} className="work-filter" aria-pressed={step === i} disabled={i > 0 && !service}>
@@ -181,8 +180,7 @@ export function SharedEstimator({ compact = false }: { compact?: boolean }) {
       </div>
 
       <div style={{ gridColumn: 'span 5' }}>
-        <div className="ticket crop-frame is-marked" aria-live="polite">
-          <CropMarks />
+        <div className="ticket" aria-live="polite">
           <p className="eyebrow" style={{ marginTop: 0 }}>Job ticket</p>
           <h3 style={{ marginBottom: 'var(--space-3)' }}>{service ? serviceLabel(analysed?.service ?? service) : 'Not priced yet'}</h3>
           <div className="ticket-line"><span>Service</span><strong>{service ? serviceLabel(analysed?.service ?? service) : '—'}</strong></div>

@@ -1,6 +1,6 @@
-# Trevs Design — press-proof rebuild
+# Trevs Design
 
-Next.js 15 + TypeScript app for Trevs Design (Trevor Orji). Built on the press-proof direction in `DESIGN.md`. Deploy on Vercel; Supabase optional (SplitForms fallback works without env keys).
+Next.js 15 + TypeScript app for Trevs Design (Trevor Orji). The design direction ("the wall") is in `DESIGN.md`. Deploy on Vercel; Supabase optional (SplitForms fallback works without env keys).
 
 ## Public checklist from the old Work page (internal, not shown on the site)
 These were internal “Proof we need to collect” items on the public Work page. They belong here, not in the visitor experience:

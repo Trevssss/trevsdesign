@@ -1,17 +1,11 @@
+import { PageHead } from '@/components/PageHead';
 import { SITE, WHATSAPP_MESSAGE } from '@/content/site';
 import { BriefBuilder } from '@/components/brief/BriefBuilder';
 
 export default function ContactPage() {
   return (
     <>
-      <section className="section section--tight">
-        <div className="container">
-          <p className="eyebrow">Contact / Start a project</p>
-          <h1 className="display">Tell us what needs to change.</h1>
-          <p className="lede">Answer four short steps. We reply with scope, fit and timing within one working day. Your draft stays on this device if you leave.</p>
-          <div className="colour-bar" aria-hidden="true"><span /><span /><span /><span /></div>
-        </div>
-      </section>
+      <PageHead title="Tell us what needs to change" lede="Four short steps. We reply with scope, fit and timing within one working day. If you leave halfway, your draft stays on this device." />
 
       <section className="section">
         <div className="container gallery-grid">

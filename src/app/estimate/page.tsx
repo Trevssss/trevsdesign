@@ -1,3 +1,4 @@
+import { PageHead } from '@/components/PageHead';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { SharedEstimator } from '@/components/estimator/SharedEstimator';
@@ -5,14 +6,7 @@ import { SharedEstimator } from '@/components/estimator/SharedEstimator';
 export default function EstimatePage() {
   return (
     <>
-      <section className="section section--tight">
-        <div className="container">
-          <p className="eyebrow">Estimate / Job ticket</p>
-          <h1 className="display">Price your project before we talk.</h1>
-          <p className="lede">Answer one question at a time. Compare four scoped options, copy the job ticket as a link or send it on WhatsApp, and carry your choice into the enquiry form.</p>
-          <div className="colour-bar" aria-hidden="true"><span /><span /><span /><span /></div>
-        </div>
-      </section>
+      <PageHead title="Price your project before we talk" lede="Four questions, no email address. You get a planning estimate and four options to compare, and your choice carries into the enquiry form." />
 
       <section className="section">
         <div className="container">

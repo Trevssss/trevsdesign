@@ -25,6 +25,11 @@ const EMPTY: Draft = {
   name: '', email: '', whatsapp: '', service: '', budget: '', deadline: '', message: '', consent: false, step: 0,
 };
 
+const ACCESS_KEY = 'e0411708a13f41918704dbf9a4bbf323';
+const REQUIRED: [keyof Draft, number, string][] = [
+  ['name', 0, 'your name'], ['email', 0, 'your email address'], ['whatsapp', 0, 'your WhatsApp number'],
+  ['service', 1, 'the service'], ['budget', 1, 'your budget'], ['message', 2, 'what you are building'],
+];
 const STEPS = ['Contact', 'Scope', 'Details', 'Review'];
 
 function BriefForm() {
@@ -70,11 +75,15 @@ function BriefForm() {
     }));
   }, [params]);
 
+  // Skip the untouched blank form, so opening the page never overwrites a saved draft.
   useEffect(() => {
+    if (draft === EMPTY) return;
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch { /* ignore */ }
   }, [draft]);
 
   const set = (key: keyof Draft, value: string | boolean | number) => setDraft((d) => ({ ...d, [key]: value }));
+
+  const step = Math.min(3, Math.max(0, draft.step));
 
   const onFile = (f: File | null) => {
     setFileError('');
@@ -93,14 +102,36 @@ function BriefForm() {
     setFile(f);
   };
 
+  /** Only the current step is on screen, so the browser can check it before moving on. */
+  const goTo = (next: number) => {
+    if (next > step && !formRef.current?.reportValidity()) return;
+    setError('');
+    set('step', next);
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formRef.current) return;
+    if (step < 3) { goTo(step + 1); return; }
+    // A restored draft can open on the last step with earlier answers missing.
+    const gap = REQUIRED.find(([key]) => !String(draft[key]).trim());
+    if (gap) {
+      set('step', gap[1]);
+      setError(`Please fill in ${gap[2]} before sending.`);
+      return;
+    }
     setSending(true);
     setStatus('idle');
     setError('');
     try {
-      const fd = new FormData(formRef.current);
+      // Send the saved answers, not the visible inputs: earlier steps are no longer in the page.
+      const fd = new FormData();
+      fd.set('access_key', ACCESS_KEY);
+      fd.set('subject', 'New Trevs Design project enquiry');
+      fd.set('from_name', 'TREVS DESIGN Website');
+      for (const key of ['name', 'email', 'whatsapp', 'service', 'budget', 'deadline', 'message'] as const) fd.set(key, draft[key].trim());
+      fd.set('consent', 'yes');
+      if (file) fd.set('attachment', file);
       const res = await fetch('https://splitforms.com/api/submit', {
         method: 'POST',
         body: fd,
@@ -112,7 +143,6 @@ function BriefForm() {
       setDraft(EMPTY);
       setFile(null);
       try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
-      formRef.current.reset();
     } catch (err: any) {
       setStatus('error');
       setError(err?.message || 'Could not send. Please try again or use WhatsApp.');
@@ -121,17 +151,11 @@ function BriefForm() {
     }
   };
 
-  const step = Math.min(3, Math.max(0, draft.step));
-
   return (
     <form ref={formRef} className="form-grid" onSubmit={submit}>
-      <input type="hidden" name="access_key" value="e0411708a13f41918704dbf9a4bbf323" />
-      <input type="hidden" name="subject" value="New Trevs Design project enquiry" />
-      <input type="hidden" name="from_name" value="TREVS DESIGN Website" />
-
       <div style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap', marginBottom: 'var(--space-3)' }}>
         {STEPS.map((label, i) => (
-          <button key={label} type="button" className="work-filter" aria-pressed={step === i} onClick={() => set('step', i)}>
+          <button key={label} type="button" className="work-filter" aria-pressed={step === i} onClick={() => goTo(i > step ? step + 1 : i)}>
             {i + 1}. {label}
           </button>
         ))}
@@ -223,8 +247,8 @@ function BriefForm() {
       )}
 
       <div className="cta-row" style={{ marginTop: 'var(--space-4)' }}>
-        {step > 0 && <BUTTON variant="ghost" onClick={() => set('step', step - 1)}>← Back</BUTTON>}
-        {step < 3 && <BUTTON variant="primary" onClick={() => set('step', step + 1)}>Next →</BUTTON>}
+        {step > 0 && <BUTTON variant="ghost" onClick={() => goTo(step - 1)}>← Back</BUTTON>}
+        {step < 3 && <BUTTON variant="primary" onClick={() => goTo(step + 1)}>Next →</BUTTON>}
         {step === 3 && <BUTTON variant="primary" type="submit" disabled={sending} loading={sending}>{sending ? 'Sending…' : 'Send project details →'}</BUTTON>}
         <a className="text-link" href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent('Hello Trevs Design, I would like to discuss a project.')}`} target="_blank" rel="noopener">Or message on WhatsApp</a>
       </div>
